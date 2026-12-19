@@ -1,6 +1,6 @@
 # Profiling and reproducibility
 
-The [PH environment](../../reproducibility/requirements.lock) pins GUDHI 3.10.0. The [reproducibility guide](../../reproducibility/README.md) separates this environment from model training. Individual predictions and fitted objects remain in the private study archive.
+The [PH environment](../../reproducibility/requirements.lock) pins GUDHI 3.10.0. The [reproducibility guide](../../reproducibility/README.md) separates this environment from model training. The private study archive contains TopoFormer's per-image predictions and fitted classifiers.
 
 ## S2 · A40 profiling
 

@@ -1,6 +1,6 @@
 # Table-to-command index
 
-Use the [project installation and local configuration](../README.md#environment-and-installation) for the full model and the [PH-only environment](README.md#ph-extraction-environment) for a single-tile check. The [supplementary tables](../docs/experiments/README.md) contain aggregate results. The study server holds image-level records, model identifiers and fitted objects. Commands marked **archive** use that server's private working directory and scripts. A record listed as **summary** allows inspection only.
+Use the [project installation and local configuration](../README.md#environment-and-installation) for the full model and the [PH-only environment](README.md#ph-extraction-environment) for a single-tile check. The [supplementary tables](../docs/experiments/README.md) contain aggregate results. The study server holds TopoFormer's per-image predictions, checkpoint identifiers and fitted classifiers. Commands marked **archive** use that server's private working directory and scripts. A record listed as **summary** allows inspection only.
 
 ## Public commands
 
@@ -52,8 +52,8 @@ bash analysis/bootstrap.sh
 
 | Result | Command or record | Scope |
 | --- | --- | --- |
-| I, TopoFormer, Virchow2, PHG-Net and DINOv3 | **Archive** `python analysis/aggregate.py` | Three prediction files per model and dataset. Use the two-epoch PHG-Net runs. Keep the DINOv3 benchmark and external prediction series separate. |
-| I, other comparators | **Summary** `python -m json.tool records/benchmark/final_mean_std.json` | Historical rows only. Individual records are indexed where retained. |
+| I, TopoFormer, Virchow2, PHG-Net and DINOv3 | **Archive** `python analysis/aggregate.py` | Summarize three runs per model and dataset. Use the two-epoch PHG-Net runs. Keep DINOv3 benchmark and external results separate. |
+| I, other comparators | **Summary** `python -m json.tool records/benchmark/final_mean_std.json` | Historical baseline results. |
 | II, stain shift and patch shuffle | **Archive** `python analysis/aggregate.py` | Group by dataset, method and perturbation. TopoFormer uses per-image probabilities. DINOv3 uses training-set bootstrap fits. For the dual-removal control, the archived CRC summaries can be regrouped directly. DeepHisto requires the corresponding training-run exports. |
 | III and S15, external evaluation | **Archive** `python analysis/aggregate.py` and the paired analysis below | Keep original and Reinhard-normalized images separate. Table III averages patch-level measures over runs. For [S15](../docs/experiments/05-external.md), group by the S1 site codes and average within-case accuracies across cases. Class recall is patch-level. |
 | IV, component removals and frozen-CLS control | **Archive** `python analysis/aggregate.py` | Score each removal separately. The frozen-CLS plus GV control uses training-set bootstraps. |

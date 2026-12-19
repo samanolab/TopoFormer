@@ -11,4 +11,4 @@ The [five-page supplement](supplementary-tables.pdf) contains the full tables an
 | 5 | [TCGA-UT and paired uncertainty](05-external.md) | Table III · S1 · S15 |
 | 6 | [Profiling and reproducibility](06-resources.md) | S2 · S4 · VI |
 
-Each chapter includes the aggregate values, measurement units and downloadable CSV files. The matched LR and paired TCGA-UT tables cover the relevant contrasts from Tables IV and III. Per-image predictions and fitted objects remain in the private study archive.
+Each chapter includes the aggregate values, measurement units and downloadable CSV files. The matched LR and paired TCGA-UT tables cover the relevant contrasts from Tables IV and III. The private study archive contains TopoFormer's per-image predictions and fitted classifiers.

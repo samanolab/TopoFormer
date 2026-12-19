@@ -1,6 +1,6 @@
 # Reproducing TopoFormer results
 
-The [command index](TABLE-COMMANDS.md) lists the inputs and computation for each table. [Supplementary results](../docs/experiments/README.md) include printable tables and aggregate CSVs. Image-level records, checkpoint manifests and fitted classifiers remain on the study server. Public commands use your local datasets and model files.
+The [command index](TABLE-COMMANDS.md) lists the inputs and computation for each table. [Supplementary results](../docs/experiments/README.md) include printable tables and aggregate CSVs. The study server retains TopoFormer's per-image predictions, checkpoint manifests, fitted classifiers and PH cache settings. Public commands use your local datasets and model files.
 
 ## PH extraction environment
 
