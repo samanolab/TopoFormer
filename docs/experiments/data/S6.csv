@@ -1,0 +1,6 @@
+Class,Patches,Recall,F1
+Astrocytoma,465,94.27 ± 0.62,93.33 ± 0.71
+Glioblastoma,241,99.72 ± 0.24,99.86 ± 0.12
+Necrosis,90,48.15 ± 10.56,63.89 ± 9.35
+Normal brain,"2,947",99.75 ± 0.05,99.09 ± 0.13
+Oligodendroglioma,431,92.03 ± 1.80,92.31 ± 0.84

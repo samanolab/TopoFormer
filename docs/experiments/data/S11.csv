@@ -1,0 +1,7 @@
+Metric,Discriminative,Nuisance
+Accuracy (%),96.50 ± 0.45,93.68 ± 4.32
+Balanced Accuracy (%),80.55 ± 2.24,76.41 ± 7.79
+Macro F1 (%),82.63 ± 2.99,78.43 ± 10.39
+Macro AUROC (OvR),0.9965 ± 0.0010,0.9464 ± 0.0364
+"HSIC(f,y)",0.0630 ± 0.0005,0.0163 ± 0.0027
+Information Concentration (%),79.5,20.5

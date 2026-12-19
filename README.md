@@ -79,6 +79,8 @@ TopoFormer/
 ├── Backbone/dinov3/        # Patched DINOv3 backbone sources and upstream license
 ├── assets/                 # Fixed benchmark splits and TCGA-UT cohort manifest
 ├── docs/figures/           # Manuscript Figs. 1 and 2
+├── docs/experiments/       # Supplementary tables and aggregate results
+├── reproducibility/        # PH environment and table-to-command index
 ├── config.example.json
 ├── requirements.txt
 └── LICENSE
@@ -110,7 +112,7 @@ The reference software and hardware for the reported experiments and the public 
 | Python | 3.11 |
 | PyTorch / torchvision | 2.4.0 / 0.19.0 |
 | CUDA build of PyTorch | 12.1 |
-| GUDHI | 3.10.0 in the manuscript protocol; 3.11.0 pinned for the release |
+| GUDHI | 3.10.0 |
 | GPU | NVIDIA A40, 48 GB |
 
 ### Create the environment
@@ -133,7 +135,7 @@ Verify the main software stack:
 python -c "import torch, gudhi; print(torch.__version__, torch.version.cuda, gudhi.__version__)"
 ```
 
-`requirements.txt` is a project-level dependency list. It records exact versions for selected packages, including PyTorch, torchvision, and GUDHI, and version bounds for other dependencies, including NumPy, Pillow, OpenCV, and tqdm. The original PH caches used in the manuscript were extracted with GUDHI 3.10.0. The public release specifies GUDHI 3.11.0.
+`requirements.txt` covers the training and evaluation pipeline. The [PH environment](reproducibility/README.md) pins the dependencies used to check the map and vector extraction code with GUDHI 3.10.0. See the [table-to-command index](reproducibility/TABLE-COMMANDS.md) and [supplementary results](docs/experiments/README.md) for the scope of each analysis.
 
 If the default PyTorch wheel does not match the local CUDA installation, install the appropriate PyTorch/torchvision build for the target system before installing the remaining dependencies.
 
@@ -435,7 +437,7 @@ Incorrect cache-to-image matching invalidates the corresponding experiment even 
 | LoRA dropout | 0.05 |
 | TopoCTI stages | Blocks 1–10, 11–20, 21–30, 31–40 |
 | TopoCTI injection locations | Before blocks 1, 11, 21, and 31 |
-| TopoCTI interaction | Spatially aligned patch and topology projections, 512 channels, FP32 |
+| TopoCTI interaction | Patch and resampled topology projections, 512 channels, FP32 |
 | Patch grid | Native topology grid bilinearly resampled to 14 × 14, `align_corners=False` |
 | Residual update | Norm limit of 0.3 × reference-token norm, followed by a learned scale of 0.1 × sigmoid(gate) |
 | CLS update | Learned spatial pooling at stage 4 |
@@ -671,7 +673,7 @@ Counts from the full models loaded with the seed-42 checkpoints:
 | DeepHisto (five classes) | 6,869,929,109 | 66,188,949 |
 | CRC (nine classes) | 6,869,930,657 | 66,190,497 |
 
-Supplementary Section 4 (Table S2) reports the computational measurements for this configuration, with approximately 6.870B total parameters and 66.190M trainable parameters.
+Supplementary Section 4 (Table S2) reports measurements on an NVIDIA A40 using 224 × 224 visual inputs. Both models have 6.870B parameters. Trainable parameters total 66.189M for DeepHisto and 66.190M for CRC. Model-only latency uses batch size 1 and throughput uses batch size 8.
 
 The large DINOv3 backbone is frozen and adapted with LoRA; however, freezing parameters does not remove the inference-time computational cost of executing the backbone.
 
@@ -808,7 +810,7 @@ Persistent-homology computation in this project uses GUDHI.
 - Project: https://gudhi.inria.fr/
 - Citation guidance: https://gudhi.inria.fr/python/latest/citation.html
 
-The verified A40 environment contains **GUDHI 3.11.0**. The manuscript lists **3.10.0** for the original PH extraction. Preserve the extraction version with each cache. When preparing a publication, cite the GUDHI reference corresponding to the software version used in the experiment.
+Use **GUDHI 3.10.0** for PH extraction. Record the library version and extraction settings with each cache.
 
 ### DeepHisto
 

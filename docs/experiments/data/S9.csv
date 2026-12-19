@@ -1,0 +1,5 @@
+Configuration,Decoupling,Auxiliary,ACC,BACC,Macro F1
+TopoFormer (Ours),On,On,97.23 ± 0.36,86.78 ± 2.41,89.70 ± 2.18
+w/o Decoupling Loss,Off,On,97.01 ± 0.47,85.03 ± 0.50,88.03 ± 0.63
+w/o Auxiliary Loss,On,Off,95.87 ± 2.23,81.80 ± 5.06,84.55 ± 5.44
+w/o DNFD,--,--,96.74 ± 0.96,84.24 ± 4.83,86.95 ± 4.96
