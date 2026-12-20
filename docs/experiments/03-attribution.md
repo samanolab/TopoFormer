@@ -6,15 +6,7 @@ The DFDA explanation precedes late fusion. Only the global vector was recomputed
 
 DFDA before late fusion. Zero-CAM exclusions are patch counts in class order. DH uses astrocytoma, glioblastoma, necrosis, normal brain and oligodendroglioma. CRC uses ADI, BACK, DEB, LYM, MUC, MUS, NORM, STR and TUM. Mean faithfulness gaps (pp) use the same patches for all five models (176/200 DH, 169/198 CRC). Occlusion recomputed PH. On CRC at 5%, the ordering between TopoFormer and the model without DNFD reversed from 0.22 vs 0.30 on model-specific subsets to 0.34 vs 0.29 on the intersection.
 
-| Model | DH excluded | CRC excluded | DH 5% | DH 10% | DH 20% | CRC 5% | CRC 10% | CRC 20% |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TopoFormer (DFDA) | 2,2,0,0,1 | 0,1,2,1,0,0,1,1,1 | 0.72 | 2.19 | 4.49 | 0.34 | 0.88 | 1.13 |
-| Without ConvNeXt | 0,4,0,4,0 | 0,1,0,0,0,0,0,0,1 | -0.01 | -0.01 | -0.55 | -0.06 | 0.46 | -0.20 |
-| Without DNFD | 0,14,0,0,0 | 0,0,0,0,0,1,0,1,0 | 0.37 | 1.84 | 2.81 | 0.29 | 0.28 | -0.62 |
-| Without TopoCTI | 0,1,0,0,0 | 4,10,0,1,1,0,1,1,1 | 0.25 | 1.59 | 3.10 | -0.14 | 0.08 | 0.00 |
-| DINOv3 | 0,0,0,0,0 | 0,0,0,0,0,0,0,0,0 | 0.16 | 1.52 | 1.89 | 1.20 | 0.39 | 1.44 |
-
-[Download CSV](data/S16.csv)
+[Download S16 results (CSV)](data/S16.csv)
 
 ## S8 · Background and defocus
 
@@ -22,14 +14,16 @@ Only the global PH vector changed. The visual features and fitted LR stayed fixe
 
 Background replacement used 16 × 16 bright, low-saturation training tiles on edge-connected areas outside a guarded HSV tissue mask (at least 5% of the patch and 25% of one edge). DH used 64 patches from two classes and CRC 171 from seven. Blur and shuffle used 32 patches per class except CRC BACK. Shuffle blocks measured 8 px on DH and 14 px on CRC. No predictions or CRC masks changed under background replacement. The 90th percentile of D on DH was 0.170. This test cannot establish end-to-end invariance.
 
-| Perturbation | DH D | DH ΔBA | CRC D | CRC ΔBA |
-| --- | --- | --- | --- | --- |
-| Background replacement | 0.010 [0.001, 0.018] | 0.00 [0.00, 0.00] | 0.000 [0.000, 0.000] | 0.00 [0.00, 0.00] |
-| Blur (σ=0.8 px) | 0.383 [0.315, 0.432] | 0.00 [0.00, 0.00] | 0.281 [0.262, 0.292] | 0.13 [0.00, 0.39] |
-| Blur (σ=1.6 px) | 0.706 [0.685, 0.735] | 0.21 [0.00, 0.63] | 0.634 [0.609, 0.658] | 0.13 [0.00, 0.39] |
-| Tissue block shuffle | 0.192 [0.167, 0.209] | 0.00 [0.00, 0.00] | 0.144 [0.133, 0.162] | -0.13 [-0.39, 0.00] |
+The one-page supplement reports the change in balanced accuracy. The table below gives the corresponding vector distances.
 
-[Download CSV](data/S8.csv)
+| Perturbation | DH D | CRC D |
+| --- | --- | --- |
+| Background replacement | 0.010 [0.001, 0.018] | 0.000 [0.000, 0.000] |
+| Blur (σ=0.8 px) | 0.383 [0.315, 0.432] | 0.281 [0.262, 0.292] |
+| Blur (σ=1.6 px) | 0.706 [0.685, 0.735] | 0.634 [0.609, 0.658] |
+| Tissue block shuffle | 0.192 [0.167, 0.209] | 0.144 [0.133, 0.162] |
+
+[Download S8 results (CSV)](data/S8.csv)
 
 ## S10 · Decoder heads
 
