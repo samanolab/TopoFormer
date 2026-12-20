@@ -1,6 +1,6 @@
 # Split audit and uncertainty
 
-The benchmark test sets were used during earlier development. Revised model and threshold selection used validation data alone. The official DeepHisto train/test split is patient-wise. Within the training partition, 1,313 of 3,855 validation patches (34.1%) overlapped spatially with training patches. This may inflate validation scores. The [overlap audit](../../reproducibility/README.md) uses source identifiers and coordinates from the public split.
+The benchmark test sets were used during earlier development. Revised model and threshold selection used validation data alone. The official DeepHisto train/test split is patient-wise. Within the training partition, 1,313 of 3,855 validation patches (34.1%) overlapped spatially with training patches. This may inflate validation scores and bias model selection. Comparing only two epochs per run may have limited additional selection bias. The [overlap audit](../../reproducibility/README.md) uses source identifiers and coordinates from the public split.
 
 ## S5 · Conditional uncertainty
 

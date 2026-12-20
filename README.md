@@ -569,7 +569,7 @@ Implementation:
 topoformer/model/convnext_fusion.py
 ```
 
-The ConvNeXtV2 representation is integrated through a learned gated fusion mechanism rather than simple unweighted concatenation.
+The [channel-wise gate](topoformer/model/convnext_fusion.py#L249-L278) uses the concatenated DINOv3 and ConvNeXtV2 features before projection. The DINOv3 path is an identity mapping. Only the ConvNeXtV2 feature is projected to the DINOv3 dimension for the weighted sum (Eq. 11). See [the gate and fusion equations](docs/experiments/01-fusion.md#channel-wise-visual-fusion).
 
 ### 6. Global topological vector
 

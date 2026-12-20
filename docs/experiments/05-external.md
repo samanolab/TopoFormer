@@ -6,6 +6,13 @@ Normalized BACC was 58.14%, case-weighted accuracy 62.92% and oligodendroglioma 
 
 Differences in percentage points (pp) with 95% percentile intervals. TopoFormer and LoRA-adapted DINOv3 use the same stratified bootstrap draws. Resample cases within institution and diagnosis 10,000 times, keeping patches, three runs, both models and both image conditions together. Uncertainty is conditional on these runs and strata. Source confounding remains possible.
 
+| Contrast | Δ ACC (pp) [95% CI] | Δ BACC (pp) [95% CI] |
+| --- | ---: | ---: |
+| TopoFormer minus DINOv3, original | 7.21 [4.44, 10.14] | 5.40 [3.40, 7.48] |
+| TopoFormer minus DINOv3, normalized | 8.40 [5.71, 11.28] | 6.68 [4.43, 9.13] |
+| Normalized minus original, TopoFormer | 15.35 [11.67, 19.11] | 13.08 [9.92, 16.52] |
+| Normalized minus original, DINOv3 | 14.16 [11.13, 17.14] | 11.80 [9.40, 14.27] |
+
 [Download paired contrasts for Table III (CSV)](data/Table-III.csv)
 
 ## S1 · Institutional cohort
