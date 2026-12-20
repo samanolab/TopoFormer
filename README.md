@@ -524,7 +524,7 @@ Only the last stage also updates CLS. A learned scalar score per patch gives sof
 
 ### 3. LoRA adaptation
 
-LoRA adapts the combined query–key–value projection and the output projection of self-attention in all 40 ViT-7B/16 blocks. The original attention weights and the feed-forward layers remain frozen.
+LoRA adapts the combined query–key–value projection and the output projection of self-attention in all 40 ViT-7B/16 blocks. The original attention weights and the feed-forward layers remain frozen. At inference, the effective weight is $W^{\prime}=W+(\alpha/r)BA$, where $A$ has shape $r\times d_{\mathrm{in}}$ and $B$ has shape $d_{\mathrm{out}}\times r$.
 
 Implementation:
 
@@ -574,6 +574,8 @@ The ConvNeXtV2 representation is integrated through a learned gated fusion mecha
 ### 6. Global topological vector
 
 Each native fused map from the 16-, 32-, 64- and 128-pixel windows is spatially averaged once. Concatenating GAP(T0), GAP(T1), GAP(T2), and GAP(T3) in level order yields four 400-dimensional blocks. This uses the actual native cell counts, including the 3 × 3 and 1 × 1 grids for the coarser CRC scales.
+
+For the full model, [the LR scorer](report.py#L112) concatenates the normalized visual feature with 0.3 times the normalized topology vector (Eq. 18).
 
 For the manuscript's **Global Vector Only** branch-control analysis, L2-regularized logistic regression used the topology vector as its sole input.
 

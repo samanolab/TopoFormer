@@ -4,9 +4,9 @@
 
 For a 224 by 224 CRC image, the 14 visual tokens on each axis have centers $x_j = 16(j+1/2)$ pixels, with $j=0,\ldots,13$. The [bilinear resampling step](../../topoformer/model/four_stage_cti.py#L40) uses `align_corners=False`. On a topology grid of width $m$, the zero-based sampling coordinate is
 
-$$
-u_m(j)=\min\left\{m-1,\max\left\{0,\frac{(j+\tfrac12)m}{14}-\tfrac12\right\}\right\}
-$$
+```math
+u_m(j) = \min\Bigl(m-1,\ \max\bigl(0,\ \frac{(j+1/2)m}{14} - \frac{1}{2}\bigr)\Bigr)
+```
 
 The same mapping applies on each axis. For a window size and stride of $w$ pixels, the corresponding coordinate among the window centers is $w(u_m(j)+1/2)$ pixels.
 

@@ -4,11 +4,11 @@ The benchmark test sets were used during earlier development. Revised model and 
 
 ## S5 · Conditional uncertainty
 
-DH has 4,174 test patches and CRC 7,180. Mean ± SD across three runs (%). Bootstrap (BS) CIs average the lower and upper limits of three run-specific 95% percentile intervals (2,000 resamples per run). The 95% t interval uses two degrees of freedom and critical value 4.303. Neither accounts for patient clustering.
+DH has 4,174 test patches and CRC 7,180. Mean ± SD across three runs (%). The bootstrap (BS) columns average the lower and upper limits separately across three run-specific 95% percentile intervals (2,000 patch resamples per run). They describe within-run uncertainty. The 95% t interval uses two degrees of freedom and critical value 4.303. Neither accounts for patient clustering.
 
 The one-page supplement gives accuracy and balanced accuracy. The remaining metrics are shown below.
 
-| Metric | DH mean ± SD | DH BS | DH t | CRC mean ± SD | CRC BS | CRC t |
+| Metric | DH mean ± SD | DH avg. BS limits | DH 95% t CI | CRC mean ± SD | CRC avg. BS limits | CRC 95% t CI |
 | --- | --- | --- | --- | --- | --- | --- |
 | Macro Precision | 96.11 ± 0.24 | [94.73,97.16] | [95.51,96.71] | 95.98 ± 0.33 | [95.43,96.51] | [95.15,96.80] |
 | Macro F1 | 89.70 ± 2.18 | [87.55,91.65] | [84.28,95.12] | 95.67 ± 0.61 | [95.09,96.21] | [94.14,97.19] |

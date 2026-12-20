@@ -61,7 +61,7 @@ bash analysis/bootstrap.sh
 | IV, other component controls | **Summary** `python -m json.tool records/controls/table_rows.json` | Use only the DINOv3 + TopoCTI and DINOv3 + DNFD + TopoCTI rows. Additional branch controls require their original run exports. |
 | S2 and S4 | **Summary** [profiling and runtime](../docs/experiments/06-resources.md) | A40, 224 × 224, model-only latency at batch 1, throughput at batch 8. Cached and online end-to-end timings are separate measurements. |
 | S3 | **Archive** `python analysis/aggregate.py` and public validation commands above | Three validation runs per threshold. |
-| S5 and S7 | **Archive** `bash analysis/bootstrap.sh` | 2,000 within-run patch draws and 10,000 paired draws against Virchow2, respectively. S7 uses Holm correction. Output names use the current supplement numbering. |
+| S5 and S7 | **Archive** `bash analysis/bootstrap.sh` | 2,000 within-run patch draws and 10,000 paired draws against Virchow2, respectively. S5 averages the lower and upper bootstrap limits across runs separately. S7 uses Holm correction. Output names use the current supplement numbering. |
 | S6 | **Archive** `python analysis/classwise.py` | DeepHisto test confusion matrices and class-wise recall and F1 across three seeds. |
 | S8 | **Summary** `python -m json.tool records/sensitivity/summary.json` | Background replacement, blur and shuffling with visual features held fixed. |
 | S9 | **Archive** `python analysis/aggregate.py` | Use the no-decoupling, no-adversarial and no-DNFD DeepHisto test outputs. |
