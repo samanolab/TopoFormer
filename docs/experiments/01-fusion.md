@@ -15,7 +15,7 @@ The full model adds both topology and DNFD to the visual-only DINOv3 and ConvNeX
 In [Eq. (11)](../../topoformer/model/convnext_fusion.py#L249-L278), the gate receives the unprojected topology-enhanced DINOv3 feature $v$ and ConvNeXtV2 feature $c$. Layer normalization acts on the concatenated $d_v+d_c$ channels. The gate has $d_v$ outputs.
 
 ```math
-g=\sigma(W_g\operatorname{LN}([v;c])+b_g)
+g=\sigma(W_g\mathrm{LN}([v;c])+b_g)
 ```
 
 ```math
