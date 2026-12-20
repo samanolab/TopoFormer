@@ -1,6 +1,40 @@
 # CRC coverage and PH scales
 
-For token j = 0,…,13 use u = clip((j + 0.5)m/14 − 0.5, 0, m − 1). A 64-pixel window gives m = 3 across the upper-left 192 × 192 crop. Centers are 32, 96 and 160. Center 216 receives the value at 160. The single descriptor at 128 px broadcasts to 196 positions. Both supply crop context. No additional coverage-aware model was evaluated.
+## Section 20. Coordinate mapping for coarse CRC topology maps
+
+For a 224 by 224 CRC image, the 14 visual tokens on each axis have centers $x_j = 16(j+1/2)$ pixels, with $j=0,\ldots,13$. The [bilinear resampling step](../../topoformer/model/four_stage_cti.py#L40) uses `align_corners=False`. On a topology grid of width $m$, the zero-based sampling coordinate is
+
+$$
+u_m(j)=\min\left\{m-1,\max\left\{0,\frac{(j+\tfrac12)m}{14}-\tfrac12\right\}\right\}
+$$
+
+The same mapping applies on each axis. For a window size and stride of $w$ pixels, the corresponding coordinate among the window centers is $w(u_m(j)+1/2)$ pixels.
+
+- **3 by 3 map.** The 64-pixel windows cover the upper-left 192 by 192 crop. The three window centers are 32, 96 and 160 pixels. Clipping maps the last token (216 pixels) to the last window center (160 pixels).
+- **1 by 1 map.** The single 128-pixel window covers the upper-left 128 by 128 crop. Every sampling coordinate is zero, so all 196 tokens receive the same crop descriptor.
+
+Both maps supply crop-level context. Resampling cannot recover topology outside either crop.
+
+### Coordinates along either axis
+
+The table gives the analytical mapping, rounded for display. Fractional indices interpolate between neighboring cells. No additional coverage-aware model was evaluated.
+
+| Token index | Visual center (px) | Grid index (3 by 3) | Window-center coordinate (px) | Grid index (1 by 1) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 8 | 0 | 32 | 0 |
+| 1 | 24 | 0 | 32 | 0 |
+| 2 | 40 | 0.0357 | 34.29 | 0 |
+| 3 | 56 | 0.25 | 48 | 0 |
+| 4 | 72 | 0.4643 | 61.71 | 0 |
+| 5 | 88 | 0.6786 | 75.43 | 0 |
+| 6 | 104 | 0.8929 | 89.14 | 0 |
+| 7 | 120 | 1.1071 | 102.86 | 0 |
+| 8 | 136 | 1.3214 | 116.57 | 0 |
+| 9 | 152 | 1.5357 | 130.29 | 0 |
+| 10 | 168 | 1.75 | 144 | 0 |
+| 11 | 184 | 1.9643 | 157.71 | 0 |
+| 12 | 200 | 2 | 160 | 0 |
+| 13 | 216 | 2 | 160 | 0 |
 
 ## S3 · Foreground threshold
 
