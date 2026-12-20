@@ -53,7 +53,7 @@ Three-run validation mean ± SD (%). The highest mean BACC on the fixed 10% trai
 
 ## S13 · PH scales and aggregation
 
-DeepHisto mean ± SD. AUROC ranges from 0 to 1. Other scores are percentages. Each L0–L3 variant injects one map at the matching stage and uses DFDA. The full model keeps four stages. Direct concatenation supplies the concatenated maps to all stages. Both use LR. Cross-head comparisons cannot isolate scale effects.
+DeepHisto mean ± SD. AUROC ranges from 0 to 1. Other scores are percentages. In the TopoFPN comparison (manuscript Section III-D), each L0–L3 variant injects one map at the matching stage and uses DFDA. The full model keeps four stages. Direct concatenation supplies the concatenated maps to all stages. Both use LR. Cross-head comparisons cannot isolate scale effects.
 
 | Component | Configuration | ACC | BACC | Macro precision | Macro F1 | AUROC |
 | --- | --- | --- | --- | --- | --- | --- |
