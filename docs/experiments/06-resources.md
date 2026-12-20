@@ -1,10 +1,10 @@
 # Profiling and reproducibility
 
-The [PH environment](../../reproducibility/requirements.lock) pins GUDHI 3.10.0. The [reproducibility guide](../../reproducibility/README.md) separates this environment from model training. The private study archive contains TopoFormer's per-image predictions and fitted classifiers.
+The [PH environment](../../reproducibility/requirements.lock) pins GUDHI 3.10.0. The [reproducibility guide](../../reproducibility/README.md) separates this environment from model training. [Public benchmark records](../../reproducibility/benchmarks/) include TopoFormer's per-image test predictions, checkpoint SHA-256 checksums and fitted fusion parameters for DeepHisto and CRC.
 
 ## S2 · A40 profiling
 
-NVIDIA A40. Original and input sizes are in pixels. One forward pass per FLOP estimate. GB denotes peak inference memory. Latency uses batch 1 and throughput batch 8, both model-only. Training excludes backbone pretraining. Full-model counts use v2.0-jbhi and include LoRA and associated trainable modules in the trainable counts.
+NVIDIA A40. Original and input sizes are in pixels. One forward pass per FLOP estimate. GB denotes peak inference memory. Latency uses batch 1 and throughput batch 8, both model-only. Training excludes backbone pretraining. Full-model parameter counts were measured with v2.0-jbhi and are unchanged in v2.1-jbhi. Trainable counts include LoRA and associated trainable modules.
 
 | Dataset | Model | Original px | Input px | Parameters | Trainable | GFLOPs | Train h | GB | ms | img/s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

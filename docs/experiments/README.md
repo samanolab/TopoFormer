@@ -11,4 +11,4 @@ The [five-page supplement](supplementary-tables.pdf) contains the full tables an
 | 5 | [TCGA-UT and paired uncertainty](05-external.md) | Table III · S1 · S15 |
 | 6 | [Profiling and reproducibility](06-resources.md) | S2 · S4 · VI |
 
-The one-page supplement presents the main results of S5–S8, S16 and S17 and the paired contrasts for Table III. These chapters give the additional metrics, site-level estimates and confusion matrices. Each CSV retains the complete table, including values shown in the manuscript or supplement. The private study archive contains TopoFormer's per-image predictions and fitted classifiers.
+The one-page supplement presents the main results of S5–S8, S16 and S17 and the paired contrasts for Table III. These chapters give the additional metrics, site-level estimates and confusion matrices. The CSVs for Tables III and IV contain the paired contrasts and the matched global vector comparison, respectively. [Public benchmark records](../../reproducibility/benchmarks/) include TopoFormer's per-image test predictions, checkpoint SHA-256 checksums and fitted fusion parameters for DeepHisto and CRC.
