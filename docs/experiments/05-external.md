@@ -19,6 +19,8 @@ Differences in percentage points (pp) with 95% percentile intervals. TopoFormer 
 
 ## S1 · Institutional cohort
 
+We matched TCGA-UT image identifiers in the [cohort manifest](../../assets/TCGA_UT_786_sample_manifest.csv) to the WHO 2021 glioma labels in [Matrix_WHO2021.csv](https://github.com/sysbiomed/MONET/blob/177a5a42cd6abe17b9debbead59edb5d61d2bfd1/Final-outputs/Matrix_WHO2021.csv) from [Leiria de Mendonça et al. (2025)](https://doi.org/10.1038/s41597-025-05117-2). The field `classification.2021_simplified.labels` agrees with all 83 cases and 786 patches.
+
 Case / patch counts by diagnosis. TCGA-UT comprises 83 cases, 187 whole slides and 786 patches from six institutions. Astro. denotes astrocytoma, GBM glioblastoma and Oligo. oligodendroglioma.
 
 | Institution (TSS) | Total | Astro. | GBM | Oligo. |

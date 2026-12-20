@@ -7,6 +7,10 @@
 - [Checkpoint SHA-256 values](checkpoint_checksums.csv) identify the three selected weights. They are distinct from the five-class DeepHisto checkpoints.
 - [Fitted classifiers](fusion/) contain the training statistics, class order, PH weight (0.3), LR coefficients and intercepts. Use the [same prediction function](../benchmarks/#checkpoints-and-fusion) with `TCGA_UT_<seed>.npz`, the matching 4,096 visual features and the 1,600 PH values. The reconstructed classifiers reproduced the saved probabilities for all 4,716 rows.
 
+## Subtype labels
+
+The images come from TCGA-UT. Join the first 12 characters of `WSI_ID` in the manifest to `Patient_ID` in [Matrix_WHO2021.csv](https://github.com/sysbiomed/MONET/blob/177a5a42cd6abe17b9debbead59edb5d61d2bfd1/Final-outputs/Matrix_WHO2021.csv) from [Leiria de Mendonça et al. (2025)](https://doi.org/10.1038/s41597-025-05117-2). The field `classification.2021_simplified.labels` matches `OriginalFolder` for all 786 patches. The corresponding `MappedLabel5to3` values are `astro`, `gbm` and `oligo`.
+
 ## Recompute Table III
 
 Run from the repository root. Compute the six metrics per run, then report their mean and sample standard deviation in percent.

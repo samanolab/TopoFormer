@@ -8,9 +8,11 @@ TopoFormer is a topology-aware histopathology classification framework that inte
   <img src="docs/figures/Architecture.png" alt="TopoFormer architecture" width="95%">
 </p>
 
-**Fig. 1.** Overall architecture of TopoFormer. TopoFPN fuses PH maps at four window sizes. TopoCTI passes the four fused maps to the successive stages of DINOv3, and global average pooling of the same native maps yields a 1,600-dimensional topology vector. ConvNeXtV2 and DINOv3 features are combined by gated fusion. DNFD supervises the fused visual representation during training. Logistic regression classifies the normalized visual representation and topology vector.
+**Fig. 1.** Overall architecture of TopoFormer. TopoFPN fuses PH maps at four window sizes. TopoCTI passes the four fused maps to the successive stages of DINOv3, and global average pooling of the same native maps yields a 1,600-dimensional topology vector. Within DINOv3 [self-attention](Backbone/dinov3/dinov3/dinov3/layers/attention.py#L66-L84), RoPE rotates patch queries and keys. ConvNeXtV2 and DINOv3 features are combined by gated fusion. DNFD supervises the fused visual representation during training. Logistic regression classifies the normalized visual representation and topology vector.
 
 ---
+
+The [model code](https://github.com/samanolab/TopoFormer/tree/v2.1-jbhi) is tagged `v2.1-jbhi`. For the [supplementary results](docs/experiments/) and [reproducibility records](reproducibility/), use the [release ZIP with records](https://github.com/samanolab/TopoFormer/releases/download/v2.1-jbhi/TopoFormer-v2.1-jbhi-with-records.zip).
 
 ## Table of Contents
 
@@ -232,7 +234,7 @@ Foreground thresholds were selected by mean validation balanced accuracy across 
 
 ## TCGA-UT External Evaluation
 
-The external evaluation uses **786 TCGA-UT patches** from 83 TCGA case identifiers and 187 slide identifiers. Labels use the simplified 2021 classification in the subtype annotation file.
+The external evaluation uses **786 TCGA-UT patches** from 83 TCGA case identifiers and 187 slide identifiers. TCGA-UT supplies the images. We matched the first 12 characters of each `WSI_ID` to `Patient_ID` in [Matrix_WHO2021.csv](https://github.com/sysbiomed/MONET/blob/177a5a42cd6abe17b9debbead59edb5d61d2bfd1/Final-outputs/Matrix_WHO2021.csv) from [Leiria de Mendonça et al. (2025)](https://doi.org/10.1038/s41597-025-05117-2) and used `classification.2021_simplified.labels` for the WHO 2021 glioma subtype. The [cohort manifest](assets/TCGA_UT_786_sample_manifest.csv) pairs each patch with its subtype.
 
 Importantly, this experiment uses **separately trained three-class DeepHisto models**. Training includes astrocytoma, glioblastoma, and oligodendroglioma only; the normal and necrosis classes are excluded. The selected checkpoints and the late-fusion classifier were fitted using the three-class DeepHisto development data.
 
@@ -542,7 +544,7 @@ dropout = 0.05
 
 ### 4. DNFD
 
-DNFD L2-normalizes each feature vector, then centers each branch within the mini-batch. The loss is the squared Frobenius norm of the cross-covariance between the two branches. It supervises the DFDA classifier with class labels and encourages the NFDA decoder to output a uniform class distribution.
+Inspired by [DINOv3-FD](https://proceedings.mlr.press/v315/he26a.html), DNFD separates the gated visual representation into discriminative and nuisance features. DNFD L2-normalizes each feature vector, then centers each branch within the mini-batch. The loss is the squared Frobenius norm of the cross-covariance between the two branches. It supervises the DFDA classifier with class labels and encourages the NFDA decoder to output a uniform class distribution.
 
 Implementation:
 
@@ -561,7 +563,7 @@ lambda_adv   = 0.1
 
 ### 5. ConvNeXtV2-based gated fusion
 
-A frozen pretrained ConvNeXtV2-Base branch provides complementary convolutional visual features.
+CNN features complement global Transformer representations with local texture information (MedFusionNet and [ViT-CoMer](https://openaccess.thecvf.com/content/CVPR2024/html/Xia_ViT-CoMer_Vision_Transformer_with_Convolutional_Multi-scale_Feature_Interaction_for_Dense_CVPR_2024_paper.html), manuscript Refs. 51 and 52). We use a frozen pretrained ConvNeXtV2-Base branch.
 
 Implementation:
 
