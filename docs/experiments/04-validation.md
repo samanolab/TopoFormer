@@ -2,6 +2,16 @@
 
 The benchmark test sets were used during earlier development. Revised model and threshold selection used validation data alone. The official DeepHisto train/test split is patient-wise. Within the training partition, 1,313 of 3,855 validation patches (34.1%) overlapped spatially with training patches. This may inflate validation scores and bias model selection. Comparing only two epochs per run may have limited additional selection bias. The [overlap audit](../../reproducibility/README.md) uses source identifiers and coordinates from the public split.
 
+The denominator is the number of internal validation patches in each class. Overlap rates ranged from 97.55% to 100% across the four non-normal classes.
+
+| DeepHisto class | Overlapping patches | Validation patches | Rate |
+| --- | ---: | ---: | ---: |
+| Astrocytoma | 375 | 376 | 99.73% |
+| Glioblastoma | 159 | 163 | 97.55% |
+| Necrosis | 39 | 39 | 100.00% |
+| Normal brain tissue | 402 | 2,939 | 13.68% |
+| Oligodendroglioma | 338 | 338 | 100.00% |
+
 ## S5 · Conditional uncertainty
 
 DH has 4,174 test patches and CRC 7,180. Mean ± SD across three runs (%). The bootstrap (BS) columns average the lower and upper limits separately across three run-specific 95% percentile intervals (2,000 patch resamples per run). They describe within-run uncertainty. The 95% t interval uses two degrees of freedom and critical value 4.303. Neither accounts for patient clustering.
