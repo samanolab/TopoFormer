@@ -27,7 +27,7 @@ The one-page supplement reports the change in balanced accuracy. The table below
 
 ## S10 · Decoder heads
 
-DeepHisto mean ± sample SD (%) for the two trained heads before late fusion. Neither head is the visual-only LR control in Table IV. AUROC uses one-vs-rest.
+Both heads were evaluated after gated visual fusion and before late fusion on DeepHisto (mean ± sample SD, %). Neither head is the visual-only LR control in Table IV. AUROC uses one-vs-rest.
 
 | Decoder | ACC | BACC | Macro precision | Macro F1 | AUROC |
 | --- | --- | --- | --- | --- | --- |
@@ -37,6 +37,8 @@ DeepHisto mean ± sample SD (%) for the two trained heads before late fusion. Ne
 [Download CSV](data/S10.csv)
 
 ## S9 · DNFD loss ablations
+
+For the cross-covariance loss, each feature vector is L2-normalized before each branch is centered within the mini-batch.
 
 DeepHisto mean ± SD (%) across seeds 42, 123 and 666. Single-loss ablations set one weight to zero with the same data splits, schedule and late fusion. Removing DNFD removes both terms.
 

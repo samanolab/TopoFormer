@@ -277,7 +277,7 @@ External images are evaluated under two conditions:
 
 Reference BGR-channel means and standard deviations are estimated from **3,000 sampled DeepHisto training patches**. These statistics are applied only during external evaluation.
 
-The trained model checkpoints remain fixed across the two external-evaluation conditions. The external protocol and results are described in the manuscript. The cohort manifest is supplied for reference.
+The trained model checkpoints remain fixed across the two external-evaluation conditions. The external protocol and results are described in the manuscript. The [external records](reproducibility/external/) include per-patch class probabilities for both conditions, three checkpoint SHA-256 checksums, fitted LR parameters and a verification example for Table III.
 
 ---
 
@@ -542,7 +542,7 @@ dropout = 0.05
 
 ### 4. DNFD
 
-DNFD penalizes cross-covariance between the discriminative and auxiliary features. It supervises the DFDA classifier with class labels and encourages the NFDA decoder to output a uniform class distribution.
+DNFD L2-normalizes each feature vector, then centers each branch within the mini-batch. The loss is the squared Frobenius norm of the cross-covariance between the two branches. It supervises the DFDA classifier with class labels and encourages the NFDA decoder to output a uniform class distribution.
 
 Implementation:
 

@@ -1,6 +1,6 @@
 # Reproducing TopoFormer results
 
-The [command index](TABLE-COMMANDS.md) lists the inputs and computation for each table. [Supplementary results](../docs/experiments/README.md) include printable tables and aggregate CSVs. The [benchmark records](benchmarks/) provide TopoFormer test predictions, checkpoint SHA-256 values and fitted fusion parameters for three runs each on DeepHisto and CRC. Additional study records remain on the study server. Public commands use your local datasets and model files.
+The [command index](TABLE-COMMANDS.md) lists the inputs and computation for each table. [Supplementary results](../docs/experiments/README.md) include printable tables and aggregate CSVs. The [benchmark records](benchmarks/) provide TopoFormer test predictions, checkpoint SHA-256 values and fitted fusion parameters for three runs each on DeepHisto and CRC. The [TCGA-UT records](external/) provide the same items for the three-class TopoFormer evaluated on original and Reinhard-normalized patches (Table III). Additional study records remain on the study server. Public commands use your local datasets and model files.
 
 ## PH extraction environment
 
