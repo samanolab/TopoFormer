@@ -704,6 +704,8 @@ The repository does not establish:
 
 ## Reproducibility Notes
 
+[Download the full-model benchmark predictions, checkpoint checksums and fitted fusion parameters](reproducibility/benchmarks/). The verification example reproduces the six Table I metrics on DeepHisto and CRC without running the backbone.
+
 For a reproducible run, verify all of the following before training:
 
 - [ ] The correct official dataset version has been downloaded.

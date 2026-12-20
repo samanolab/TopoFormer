@@ -1,0 +1,7 @@
+dataset,seed,threshold,selection,sha256
+DeepHisto,42,200,raw-at-best-ema-val-epoch,b12909e7697a0e8450a2c8facbc0ada7ef4a30071eca4b1bf983c88167f2be01
+DeepHisto,123,200,raw-at-best-ema-val-epoch,00a84caeb3e86a2bdef5b81ab1b1307c2554ea47a14540ae9865c52c5ad1e4b8
+DeepHisto,666,200,raw-at-best-ema-val-epoch,ffed22a9741f876cf5c2b7c1f731c3df1a469afb769968b98fcfc9f111d905c0
+CRC,12,180,raw-at-best-ema-val-epoch,09b7796c2937aa680b69709c5d4e1baac279ca816e6fd710869e550b8f6e1d07
+CRC,42,180,raw-at-best-ema-val-epoch,1f0bc0e0f16e50d772c3cbc3b1dec67d63e31eacd71dcf587ba12038b5f6966e
+CRC,666,180,raw-at-best-ema-val-epoch,93a7868f257d822eceebf3328666d8a0c32234f4aa315eac93c7a15d9282d31a
