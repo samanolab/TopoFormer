@@ -22,7 +22,7 @@ g=\sigma(W_g\mathrm{LN}([v;c])+b_g)
 f_{\mathrm{fused}}=g\odot v+(1-g)\odot P_c(c)
 ```
 
-The DINOv3 path is an identity mapping. The learned linear layer $P_c$ maps $c$ to $d_v$ dimensions only for the weighted sum. The matched LR comparison uses this fused feature before DNFD.
+In the notation of Eq. (11), $f_{\mathrm{DINO}}^{\mathrm{topo}}=v$ (identity mapping) and $f_{\mathrm{ConvNeXt}}=P_c(c)$, where $P_c$ linearly projects $c$ to $d_v$ dimensions for the weighted sum. The matched LR comparison uses this fused feature before DNFD.
 
 ## S17 · External global vector
 
